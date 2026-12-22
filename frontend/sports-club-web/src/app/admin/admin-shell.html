@@ -1,0 +1,36 @@
+<div class="admin-portal-bar">
+  <a routerLink="/" aria-label="Return to public website">← Public website</a>
+  <button type="button" class="nav-login" (click)="logout()">Log out</button>
+</div>
+
+@if (showGalleryManagement) {
+  <app-manage-gallery (backToDashboard)="backToDashboard()" />
+} @else if (showContactMessages) {
+  <app-manage-contact-messages (backToDashboard)="backToDashboard()" />
+} @else if (showReports) {
+  <app-reports-page (backToDashboard)="backToDashboard()" />
+} @else if (showUserRoles) {
+  <app-manage-user-roles (backToDashboard)="backToDashboard()" />
+} @else if (showSiteContent) {
+  <app-manage-site-content (backToDashboard)="backToDashboard()" />
+} @else if (showRegistrationsManagement) {
+  <app-manage-registrations (backToDashboard)="backToDashboard()" />
+} @else if (showMembersManagement) {
+  <app-manage-members (backToDashboard)="backToDashboard()" />
+} @else if (showEventsManagement) {
+  <app-manage-events (backToDashboard)="backToDashboard()" />
+} @else if (showSportsManagement) {
+  <app-manage-sports (backToDashboard)="backToDashboard()" />
+} @else {
+  <app-admin-dashboard
+    (backToWebsite)="backToWebsite()"
+    (manageSports)="openSportsManagement()"
+    (manageEvents)="openEventsManagement()"
+    (manageMembers)="openMembersManagement()"
+    (manageRegistrations)="openRegistrationsManagement()"
+    (manageGallery)="openGalleryManagement()"
+    (manageContactMessages)="openContactMessages()"
+    (viewReports)="openReports()"
+    (manageUserRoles)="openUserRoles()"
+    (manageSiteContent)="openSiteContent()" />
+}

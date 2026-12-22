@@ -1,0 +1,69 @@
+<header class="site-header">
+  <a class="brand" routerLink="/" aria-label="Northstar Sports Club home" (click)="closeMenu()">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M5 28 27 7l-4 12 18-8-10 12 12 2-20 8 4-9-15 7 6-10z"/><path class="falcon-eye" d="m30 18 7-3-4 5z"/></svg></span>
+    <span>NORTHSTAR<span class="brand-sub">SPORTS CLUB</span></span>
+  </a>
+
+  <button class="menu-toggle" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="main-nav" [class.open]="menuOpen" aria-label="Main navigation">
+    <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" (click)="closeMenu()">Home</a>
+    <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+    <a routerLink="/sports" routerLinkActive="active" (click)="closeMenu()">Sports</a>
+    <a routerLink="/events" routerLinkActive="active" (click)="closeMenu()">Events</a>
+    <a routerLink="/gallery" routerLinkActive="active" (click)="closeMenu()">Gallery</a>
+    <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+    <div class="mobile-nav-actions">
+      @if (auth.signedIn()) {
+        <a [routerLink]="auth.isAdmin() ? '/admin' : '/dashboard'" class="nav-login" (click)="closeMenu()">My portal</a>
+        <button type="button" class="nav-login" (click)="logout()">Log out</button>
+      } @else {
+        <a routerLink="/login" class="nav-login" (click)="closeMenu()">Login</a>
+        <a routerLink="/register" class="button button-primary" (click)="closeMenu()">Join now <span aria-hidden="true">↗</span></a>
+      }
+    </div>
+  </nav>
+
+  <div class="desktop-nav-actions">
+    @if (auth.signedIn()) {
+      <a [routerLink]="auth.isAdmin() ? '/admin' : '/dashboard'" class="nav-login">My portal</a>
+      <button type="button" class="nav-login" (click)="logout()">Log out</button>
+    } @else {
+      <a routerLink="/login" class="nav-login">Login</a>
+      <a routerLink="/register" class="button button-primary">Join now <span aria-hidden="true">↗</span></a>
+    }
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand-block">
+      <a class="brand brand-light" routerLink="/">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M5 28 27 7l-4 12 18-8-10 12 12 2-20 8 4-9-15 7 6-10z"/><path class="falcon-eye" d="m30 18 7-3-4 5z"/></svg></span>
+        <span>NORTHSTAR<span class="brand-sub">SPORTS CLUB</span></span>
+      </a>
+      <p>{{ content.FooterText || 'Find your pace. Find your people. A better kind of club, built around you.' }}</p>
+      <div class="social-links" aria-label="Social media">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h2>Explore</h2>
+      <a routerLink="/about">Our story</a><a routerLink="/sports">Sports</a><a routerLink="/events">Events</a><a routerLink="/gallery">Gallery</a>
+    </div>
+    <div class="footer-links">
+      <h2>Get in touch</h2>
+      <a routerLink="/contact">Contact us</a><a routerLink="/register">Membership</a><a routerLink="/login">Member login</a>
+      <p>{{ content.ClubName || 'Northstar Sports Club' }}<br />{{ content.ClubAddress || '18 Riverside Avenue, Brookfield' }}</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 {{ content.ClubName || 'Northstar Sports Club' }}. All rights reserved.</span><a routerLink="/admin">Club management</a></div>
+</footer>

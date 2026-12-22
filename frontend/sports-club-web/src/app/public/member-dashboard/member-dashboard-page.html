@@ -1,0 +1,40 @@
+<section class="dashboard-page section-space page-width">
+  <div class="dashboard-heading">
+    <div><p class="eyebrow">YOUR NORTHSTAR</p><h1>Welcome{{ member ? ', ' + member.name : '' }}.</h1><p>Your membership and everything happening at the club.</p></div>
+    <a routerLink="/profile" class="button button-dark">Profile settings <span aria-hidden="true">↗</span></a>
+  </div>
+
+  @if (member) {
+    <div class="dashboard-grid">
+      <section class="dashboard-panel">
+        <p class="eyebrow">MEMBERSHIP</p><h2>{{ member.status }} member</h2>
+        <p>{{ member.email }}</p><p>{{ member.mobile }}</p><p>Sport: {{ member.sport }}</p>
+        <p>Member since {{ member.joinDate | date:'mediumDate' }}</p>
+      </section>
+      <section class="dashboard-panel">
+        <div class="panel-title"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>My registrations</h2></div></div>
+        @if (registrations.length) {
+          @for (registration of registrations; track registration.id) {
+            <article class="dashboard-event"><div><span class="event-category">{{ registration.type }}</span><h3>{{ registration.eventName || 'Club membership' }}</h3><p>{{ registration.registeredAtUtc | date:'mediumDate' }}</p></div></article>
+          }
+        } @else { <p class="state-message">No registrations yet.</p> }
+      </section>
+    </div>
+  }
+
+  @if (loading) { <p class="state-message">Loading events…</p> }
+  @if (errorMessage) { <p class="notice notice-error" role="alert">{{ errorMessage }}</p> }
+  @if (notice) { <p class="notice notice-success" role="status">{{ notice }}</p> }
+
+  <section class="dashboard-panel">
+    <div class="panel-title"><div><p class="eyebrow">ON THE CALENDAR</p><h2>Upcoming events</h2></div><a routerLink="/events" class="text-link">All events ↗</a></div>
+    @for (event of events.slice(0, 6); track event.id) {
+      <article class="dashboard-event">
+        <div class="event-date-tile"><span>{{ localDate(event.date) | date:'MMM' }}</span><strong>{{ localDate(event.date) | date:'dd' }}</strong></div>
+        <div><span class="event-category">{{ event.sport }}</span><h3>{{ event.title }}</h3><p>{{ event.time }} · {{ event.location }}</p></div>
+        <button class="button button-dark" type="button" [disabled]="isRegistered(event.id) || registeringEventId === event.id" (click)="register(event.id)">{{ isRegistered(event.id) ? 'Registered' : registeringEventId === event.id ? 'Registering…' : 'Register' }}</button>
+      </article>
+    }
+    @if (!loading && !events.length && !errorMessage) { <p class="state-message">No upcoming events are listed right now.</p> }
+  </section>
+</section>

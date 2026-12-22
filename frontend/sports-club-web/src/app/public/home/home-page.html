@@ -1,0 +1,78 @@
+<section class="home-hero">
+  <div class="hero-scrim"></div>
+  <div class="hero-copy page-width">
+    <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> MOVE WITH PURPOSE</p>
+    @if (siteContent.HomeHeroTitle) { <h1>{{ siteContent.HomeHeroTitle }}</h1> } @else { <h1>Find your<br />next <em>great</em><br />moment.</h1> }
+    <p class="hero-lede">{{ siteContent.HomeHeroDescription || 'More than a place to play. A community that moves you forward, on and off the field.' }}</p>
+    <div class="button-row">
+      <a routerLink="/register" class="button button-primary button-large">Join our club <span aria-hidden="true">↗</span></a>
+      <a routerLink="/sports" class="button button-ghost button-large">Explore sports <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-note"><span class="note-dot"></span> OPEN TO EVERY LEVEL. BUILT FOR EVERYONE.</div>
+  </div>
+  <div class="hero-index"><span>01</span><span class="index-rule"></span><span>04</span></div>
+  <div class="hero-caption">BROOKFIELD · EST. 2012</div>
+</section>
+
+<section class="intro-section section-space page-width">
+  <div class="intro-kicker"><span>01</span><span class="kicker-rule"></span><span>THE NORTHSTAR DIFFERENCE</span></div>
+  <div class="intro-content">
+    <h2>Better together.<br /><span>Stronger by nature.</span></h2>
+    <div class="intro-text"><p>We believe sport is for everyone. It’s where confidence grows, friendships start, and ordinary days turn into stories worth telling.</p><a routerLink="/about" class="text-link">Get to know us <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="stat-strip">
+    <div><strong>All</strong><span>levels welcome</span></div>
+    <div><strong>Your</strong><span>pace, your progress</span></div>
+    <div><strong>One</strong><span>community for everyone</span></div>
+  </div>
+</section>
+
+<section class="sports-preview section-space section-tint">
+  <div class="page-width">
+    <div class="section-topline"><div><p class="eyebrow">YOUR GAME IS HERE</p><h2>Find your <em>thing.</em></h2></div><a routerLink="/sports" class="text-link">All sports <span aria-hidden="true">↗</span></a></div>
+    @if (loading) { <p class="state-message">Finding your sports…</p> }
+    @if (hasError) { <p class="state-message">Sports are temporarily unavailable. Please try again shortly.</p> }
+    @if (!loading && !sports.length && !hasError) { <p class="state-message">Sports will appear here as soon as the club catalogue is available.</p> }
+    <div class="sport-preview-grid">
+      @for (sport of sports; track sport.id) {
+        <a class="sport-preview-card" [routerLink]="'/register'" [queryParams]="{ sport: sport.id }">
+          <img [src]="photoForSport(sport.name)" [alt]="sport.name + ' at Northstar Sports Club'" loading="lazy" />
+          <span class="sport-preview-shade"></span><span class="sport-card-icon">{{ sport.icon || '✦' }}</span>
+          <span class="sport-preview-title"><span>{{ sport.name }}</span><span aria-hidden="true">↗</span></span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="feature-band page-width">
+  <div class="feature-photo"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=85" alt="Athlete training outdoors" loading="lazy" /><span class="photo-tag">A PLACE TO GROW</span></div>
+  <div class="feature-copy"><p class="eyebrow">MORE THAN A MEMBERSHIP</p><h2>Room to move.<br /><em>Space to belong.</em></h2><p>Train with coaches who know your name, find your rhythm in state-of-the-art facilities, and meet people who make showing up the best part.</p><ul class="check-list"><li>Expert coaching for all abilities</li><li>Flexible sessions that fit your week</li><li>A welcoming community, every day</li></ul><a routerLink="/about" class="button button-dark">Discover the club <span aria-hidden="true">↗</span></a></div>
+</section>
+
+<section class="events-preview section-space page-width">
+  <div class="section-topline"><div><p class="eyebrow">MARK YOUR CALENDAR</p><h2>Good things <em>coming up.</em></h2></div><a routerLink="/events" class="text-link">See all events <span aria-hidden="true">↗</span></a></div>
+  @if (loading) { <p class="state-message">Loading club events…</p> }
+  @if (hasError) { <p class="state-message">Events are temporarily unavailable.</p> }
+  @if (!loading && !events.length && !hasError) { <p class="state-message">No upcoming events have been posted yet. Check back soon.</p> }
+  <div class="event-preview-list">
+    @for (event of events; track event.id) {
+      <article class="event-preview-row"><div class="event-date"><span>{{ localDate(event.date) | date:'MMM' }}</span><strong>{{ localDate(event.date) | date:'dd' }}</strong></div><div class="event-row-info"><span class="event-category">{{ event.sport }}</span><h3>{{ event.title }}</h3><p>{{ event.time }} <span>·</span> {{ event.location }}</p></div><a routerLink="/events" class="round-arrow" [attr.aria-label]="'View ' + event.title">↗</a></article>
+    }
+  </div>
+</section>
+
+<section class="gallery-preview section-tint section-space">
+  <div class="page-width"><div class="section-topline"><div><p class="eyebrow">THE CLUB, IN MOTION</p><h2>Little moments.<br /><em>Big energy.</em></h2></div><a routerLink="/gallery" class="text-link">Visit the gallery <span aria-hidden="true">↗</span></a></div>
+    @if (!loading && !gallery.length && !hasError) { <p class="state-message">Club photos will appear here once they are added to the gallery.</p> }
+    <div class="gallery-preview-grid">
+      @for (item of gallery; track item.id) { <a routerLink="/gallery" class="gallery-preview-item"><img [src]="item.imageUrl" [alt]="item.title" loading="lazy" /><span>{{ item.title }}</span></a> }
+    </div>
+  </div>
+</section>
+
+<section class="quote-section section-space">
+  <div class="quote-mark">“</div><blockquote>“I came for the training. I stayed for the people who make every session feel like the best part of my day.”</blockquote><div class="quote-credit"><span class="avatar-initial">A</span><span><strong>Alex M.</strong><small>Northstar member · Sample testimonial</small></span></div>
+</section>
+
+<section class="home-cta"><div class="page-width cta-inner"><div><p class="eyebrow eyebrow-light">YOUR NEXT CHAPTER STARTS HERE</p><h2>Ready when<br /><em>you are.</em></h2></div><a routerLink="/register" class="button button-primary button-large">Become a member <span aria-hidden="true">↗</span></a></div></section>

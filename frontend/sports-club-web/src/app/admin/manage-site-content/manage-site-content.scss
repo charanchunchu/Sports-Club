@@ -1,0 +1,17 @@
+:host { display: block; min-width: 0; }
+.site-content-page { max-width: 1280px; margin: auto; padding: 28px clamp(16px, 3vw, 36px) 48px; }
+.content-heading { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 22px; }
+.content-heading h1 { margin: 4px 0 7px; color: var(--club-ink); font-size: clamp(24px, 3vw, 34px); letter-spacing: -.035em; }
+.content-heading p:not(.eyebrow) { margin: 0; color: var(--club-muted); font-size: 13px; }
+.eyebrow { margin: 0; color: #78838e; font-size: 10px; font-weight: 850; letter-spacing: .15em; }
+.site-content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.site-field-card { display: grid; gap: 12px; padding: 18px; }
+.site-field-card label { display: flex; justify-content: space-between; gap: 10px; color: var(--club-ink); font-size: 12px; font-weight: 800; }
+.optional { color: var(--club-muted); font-size: 10px; font-weight: 600; }
+.site-field-card input, .site-field-card textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--club-line); border-radius: 10px; resize: vertical; color: var(--club-ink); background: white; }
+.site-field-card .club-btn { justify-self: start; }
+.site-alert { padding: 11px 14px; border-radius: 10px; font-size: 12px; }
+.site-error { color: #9c333d; background: #fcebec; }
+.site-success { color: #126a4c; background: #e7f6ef; }
+.site-state { color: var(--club-muted); }
+@media (max-width: 700px) { .content-heading { align-items: flex-start; flex-direction: column; } .site-content-grid { grid-template-columns: 1fr; } }

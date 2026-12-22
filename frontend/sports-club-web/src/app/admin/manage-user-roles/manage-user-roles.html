@@ -1,0 +1,45 @@
+<section class="role-management">
+  <header class="role-heading">
+    <div><p class="eyebrow">ACCESS CONTROL</p><h1>User &amp; role management</h1><p>Promote or return a linked registered member to Member access. Role changes are audited and revoke active sessions.</p></div>
+    <button class="club-btn" type="button" (click)="backToDashboard.emit()">← Overview</button>
+  </header>
+
+  @if (success) { <div class="role-alert role-alert-success" role="status">{{ success }}</div> }
+  @if (error) { <div class="role-alert role-alert-error" role="alert">{{ error }}</div> }
+
+  <section class="role-card club-card">
+    <form class="role-toolbar" (ngSubmit)="page = 1; load()">
+      <label class="club-field"><span>Search members</span><input name="search" [(ngModel)]="search" placeholder="Name or email address" /></label>
+      <button class="club-btn club-btn-accent" type="submit">Search</button>
+    </form>
+    @if (loading) { <p class="role-state">Loading registered users…</p> }
+    @if (!loading && !users.length) { <p class="role-state">No linked member accounts match this search.</p> }
+    @if (users.length) {
+      <div class="club-table-scroll">
+        <table class="role-table">
+          <thead><tr><th>Member</th><th>Email</th><th>Membership</th><th>Current role</th><th>Action</th></tr></thead>
+          <tbody>
+            @for (user of users; track user.userId) {
+              <tr>
+                <td><strong>{{ user.name }}</strong><small>Member #{{ user.id }}</small></td>
+                <td>{{ user.email }}</td>
+                <td><span class="club-badge" [class.role-inactive]="user.status !== 'Active'">{{ user.status }}</span></td>
+                <td><span class="role-pill" [class.role-admin]="user.role === 'Admin'" [class.role-unlinked]="user.role === 'Unlinked'">{{ user.role === 'Unlinked' ? 'No login account' : user.role }}</span></td>
+                <td><button class="role-action" type="button" [disabled]="!user.userId || changingUserId === user.userId" [class.role-revoke]="user.role === 'Admin'" (click)="updateRole(user)">{{ !user.userId ? 'Account link required' : changingUserId === user.userId ? 'Updating…' : user.role === 'Admin' ? 'Revoke Admin' : 'Grant Admin Access' }}</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <footer class="role-pagination"><span>{{ totalCount }} linked accounts · Page {{ page }}</span><div><button class="club-btn" type="button" [disabled]="page <= 1 || loading" (click)="previousPage()">Previous</button><button class="club-btn" type="button" [disabled]="page * pageSize >= totalCount || loading" (click)="nextPage()">Next</button></div></footer>
+    }
+  </section>
+
+  <section class="role-card club-card audit-card">
+    <div class="audit-heading"><div><p class="eyebrow">SECURITY HISTORY</p><h2>Recent role changes</h2></div><button class="role-text-button" type="button" (click)="loadAudit()">Refresh</button></div>
+    @if (!audit.length) { <p class="role-state">No role changes recorded yet.</p> }
+    @for (entry of audit; track entry.id) {
+      <article class="audit-row"><span class="audit-change">{{ entry.previousRole }} <b>→</b> {{ entry.newRole }}</span><span>Target {{ entry.targetUserId }} · Actor {{ entry.actorUserId }}</span><time>{{ entry.changedAtUtc | date:'medium' }}</time></article>
+    }
+  </section>
+</section>

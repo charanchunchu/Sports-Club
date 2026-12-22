@@ -1,0 +1,188 @@
+<div class="members-admin">
+
+    <header class="page-header">
+        <div>
+            <button class="back-btn" (click)="backToDashboard.emit()">
+                ← Back to Dashboard
+            </button>
+
+            <h1>Manage Members</h1>
+            <p>View, search and manage your sports club members.</p>
+        </div>
+
+        <div class="total-count">
+            <strong>{{ members.length }}</strong>
+            <span>Total Members</span>
+        </div>
+    </header>
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <span>👥</span>
+            <p>Total Members</p>
+            <h2>{{ members.length }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>✅</span>
+            <p>Active Members</p>
+            <h2>{{ activeMembers }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>⏸️</span>
+            <p>Inactive Members</p>
+            <h2>{{ inactiveMembers }}</h2>
+        </div>
+
+    </section>
+
+    <section class="members-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>All Members</h2>
+                <p>Member information and account status.</p>
+            </div>
+        </div>
+        @if (isLoading) {
+        <p>Loading members...</p>
+        }
+
+        @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+        }
+
+        <div class="filters">
+
+            <input type="text" name="searchText" [(ngModel)]="searchText"
+                placeholder="Search by name, email or mobile..." />
+
+            <select name="selectedSport" [(ngModel)]="selectedSport">
+                <option value="All">All Sports</option>
+
+                @for (sport of sports; track sport.id) {
+                <option [value]="sport.name">{{ sport.name }}</option>
+                }
+            </select>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Mobile</th>
+                        <th>Sport</th>
+                        <th>Join Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (member of filteredMembers; track member.id) {
+                    <tr>
+                        <td>
+                            <strong>{{ member.name }}</strong>
+                            <small>{{ member.email }}</small>
+                        </td>
+
+                        <td>{{ member.mobile }}</td>
+
+                        <td>{{ member.sport }}</td>
+
+                        <td>{{ member.joinDate }}</td>
+
+                        <td>
+                            <span class="status" [class.inactive]="member.status === 'Inactive'">
+                                {{ member.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="actions">
+                                <button class="view-btn" (click)="viewMember(member)">
+                                    View
+                                </button>
+
+                                <button class="status-btn" (click)="toggleStatus(member)">
+                                    {{ member.status === 'Active' ? 'Deactivate' : 'Activate' }}
+                                </button>
+
+                                <button class="delete-btn" (click)="deleteMember(member.id)">
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No members found.
+                        </td>
+                    </tr>
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    @if (selectedMember; as member) {
+    <div class="modal-backdrop" (click)="closeDetails()">
+
+        <div class="member-modal" (click)="$event.stopPropagation()">
+
+            <button class="close-btn" (click)="closeDetails()">
+                ✕
+            </button>
+
+            <h2>Member Details</h2>
+
+            <div class="detail-row">
+                <span>Full Name</span>
+                <strong>{{ member.name }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Email</span>
+                <strong>{{ member.email }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Mobile</span>
+                <strong>{{ member.mobile }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Selected Sport</span>
+                <strong>{{ member.sport }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Join Date</span>
+                <strong>{{ member.joinDate }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Status</span>
+                <strong>{{ member.status }}</strong>
+            </div>
+
+            <button class="close-modal-btn" (click)="closeDetails()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+    }
+
+</div>

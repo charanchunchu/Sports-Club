@@ -1,0 +1,10 @@
+:host { display: block; padding: 2rem; }
+.reports-page { max-width: 1200px; margin: auto; }
+form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 1.5rem 0; }
+label { display: grid; gap: .4rem; }
+input { padding: .65rem; border: 1px solid #d5dbe5; border-radius: .5rem; }
+.report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.report-grid section { padding: 1.25rem; border: 1px solid #e1e6ee; border-radius: .8rem; background: white; }
+.report-grid p { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #edf0f4; padding: .5rem 0; }
+button { cursor: pointer; border: 0; border-radius: .5rem; padding: .75rem 1rem; }
+@media (max-width: 600px) { :host { padding: 1rem; } }

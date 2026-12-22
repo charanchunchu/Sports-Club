@@ -1,0 +1,116 @@
+
+<div class="sports-admin">
+
+  <header class="page-header">
+    <div>
+      <button class="back-btn" (click)="backToDashboard.emit()">
+        ← Back to Dashboard
+      </button>
+
+      <h1>Manage Sports</h1>
+      <p>Add, update and manage sports available in your club.</p>
+    </div>
+
+    <div class="total-count">
+      <strong>{{ sports.length }}</strong>
+      <span>Total Sports</span>
+    </div>
+  </header>
+
+  <div class="content-grid">
+
+    <section class="form-card">
+      <h2>{{ editingId !== null ? 'Edit Sport' : 'Add New Sport' }}</h2>
+
+      <form (ngSubmit)="saveSport()">
+
+        <label>Sport Name</label>
+        <input
+          type="text"
+          name="sportName"
+          [(ngModel)]="sportName"
+          placeholder="Example: Volleyball"
+          required
+        />
+
+        <label>Sport Icon (Emoji)</label>
+        <input
+          type="text"
+          name="sportIcon"
+          [(ngModel)]="sportIcon"
+          placeholder="Example: 🏐"
+          required
+        />
+
+        <label>Description</label>
+        <textarea
+          name="sportDescription"
+          [(ngModel)]="sportDescription"
+          placeholder="Enter sport description"
+          rows="4"
+          required
+        ></textarea>
+
+        <button type="submit" class="save-btn">
+          {{ editingId !== null ? 'Update Sport' : 'Add Sport' }}
+        </button>
+
+        @if (editingId !== null) {
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="resetForm()"
+          >
+            Cancel Edit
+          </button>
+        }
+
+      </form>
+    </section>
+
+    <section class="sports-list">
+      <h2>Available Sports</h2>
+
+      @if (isLoading) {
+  <p>Loading sports...</p>
+}
+
+@if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+}
+
+      @for (sport of sports; track sport.id) {
+        <article class="sport-item">
+
+          <div class="sport-icon">{{ sport.icon }}</div>
+
+          <div class="sport-info">
+            <h3>{{ sport.name }}</h3>
+            <p>{{ sport.description }}</p>
+          </div>
+
+          <div class="sport-actions">
+            <button
+              class="edit-btn"
+              (click)="editSport(sport)"
+            >
+              Edit
+            </button>
+
+            <button
+              class="delete-btn"
+              (click)="deleteSport(sport.id)"
+            >
+              Delete
+            </button>
+          </div>
+
+        </article>
+      } @empty {
+        <p>No sports available. Add your first sport!</p>
+      }
+
+    </section>
+
+  </div>
+</div>

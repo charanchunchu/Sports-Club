@@ -1,0 +1,223 @@
+
+:host {
+  display: block;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.registrations-admin {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 35px;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.back-btn {
+  border: none;
+  background: transparent;
+  color: #f15b35;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 15px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+}
+
+.page-header p {
+  color: #778195;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+}
+
+.summary-card span {
+  font-size: 28px;
+}
+
+.summary-card p {
+  color: #778195;
+  font-size: 14px;
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.registrations-section {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.section-heading h2 {
+  margin: 0 0 8px;
+}
+
+.section-heading p {
+  color: #778195;
+  font-size: 13px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.filters input,
+.filters select {
+  padding: 13px;
+  border: 1px solid #dce0e8;
+  border-radius: 6px;
+  font: inherit;
+  background: white;
+}
+
+.filters input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.filters select {
+  min-width: 150px;
+}
+
+.filters input:focus,
+.filters select:focus {
+  outline: 2px solid #f15b35;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 13px;
+}
+
+th {
+  color: #778195;
+  font-size: 12px;
+}
+
+td strong,
+td small {
+  display: block;
+}
+
+td small {
+  color: #778195;
+  margin-top: 5px;
+}
+
+.status {
+  display: inline-block;
+  background: #fff0dc;
+  color: #a15c00;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.status.approved {
+  background: #e2f8e9;
+  color: #16813a;
+}
+
+.status.rejected {
+  background: #ffe8e8;
+  color: #c62828;
+}
+
+.actions {
+  display: flex;
+  gap: 7px;
+}
+
+.actions button {
+  padding: 9px 11px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.approve-btn {
+  background: #e2f8e9;
+  color: #16813a;
+}
+
+.reject-btn {
+  background: #ffe8e8;
+  color: #c62828;
+}
+
+.processed-text {
+  color: #778195;
+  font-size: 12px;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 30px;
+  color: #778195;
+}
+
+@media (max-width: 950px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .registrations-admin {
+    padding: 20px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters select {
+    width: 100%;
+  }
+}

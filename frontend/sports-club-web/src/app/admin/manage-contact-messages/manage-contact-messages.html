@@ -1,0 +1,17 @@
+<section class="management-page">
+  <button type="button" class="back-button" (click)="backToDashboard.emit()">← Dashboard</button>
+  <h1>Contact messages</h1>
+  <form (ngSubmit)="load()"><input name="search" [(ngModel)]="search" placeholder="Search name, email or subject" /><button class="primary-button" type="submit">Search</button></form>
+  @if (loading) { <p>Loading messages…</p> }
+  @if (error) { <p role="alert">{{ error }}</p> }
+  @if (!loading && !messages.length) { <p>No contact messages found.</p> }
+  @for (message of messages; track message.id) {
+    <article class="message-row">
+      <button type="button" (click)="open(message)"><strong>{{ message.name }}</strong> · {{ message.subject }} · {{ message.createdAtUtc | date:'medium' }} @if (!message.isRead) { <b>New</b> }</button>
+      <button type="button" (click)="delete(message)">Delete</button>
+    </article>
+  }
+  @if (selected) {
+    <section class="message-detail"><h2>{{ selected.subject }}</h2><p>{{ selected.name }} · <a [href]="'mailto:' + selected.email">{{ selected.email }}</a> · {{ selected.mobile }}</p><p>{{ selected.message }}</p><button type="button" (click)="selected = null">Close</button></section>
+  }
+</section>

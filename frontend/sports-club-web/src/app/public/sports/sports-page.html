@@ -1,0 +1,10 @@
+<section class="page-hero page-hero-sports"><div class="page-width page-hero-copy"><p class="eyebrow eyebrow-light">FIND YOUR GAME</p><h1>Move your<br /><em>own way.</em></h1><p>Six ways to move, thousands of reasons to begin. Find the sport that feels like yours.</p></div></section>
+<section class="section-space page-width"><div class="section-topline"><div><p class="eyebrow">OUR SPORTS</p><h2>Pick a starting <em>point.</em></h2></div><p class="section-aside">Every level welcome. Bring your curiosity—we’ll help with the rest.</p></div>
+  @if (loading) { <p class="state-message" role="status">Loading sports…</p> }
+  @if (errorMessage) { <p class="notice notice-error" role="alert">{{ errorMessage }}</p> }
+  @if (!loading && !sports.length && !errorMessage) { <div class="empty-state"><span>✳</span><h3>We’re getting the games ready.</h3><p>There are no active sports in the club catalogue just yet. Please check back soon.</p></div> }
+  <div class="sports-page-grid">
+    @for (sport of sports; track sport.id) { <article class="sports-page-card"><div class="sports-image"><img [src]="photoForSport(sport.name)" [alt]="sport.name + ' session'" loading="lazy" /><span>{{ sport.icon || '✦' }}</span></div><div class="sports-card-copy"><p class="eyebrow">NORTHSTAR SPORT</p><h3>{{ sport.name }}</h3><p>{{ sport.description || 'Find your pace, learn something new and enjoy the game with the Northstar community.' }}</p><a class="text-link" [routerLink]="'/register'" [queryParams]="{ sport: sport.id }">Join this sport <span aria-hidden="true">↗</span></a></div></article> }
+  </div>
+</section>
+<section class="sports-bottom-cta"><div class="page-width"><div><p class="eyebrow eyebrow-light">NOT SURE WHERE TO START?</p><h2>We’ll help you<br /><em>find your fit.</em></h2></div><a routerLink="/contact" class="button button-primary">Talk to our team <span aria-hidden="true">↗</span></a></div></section>

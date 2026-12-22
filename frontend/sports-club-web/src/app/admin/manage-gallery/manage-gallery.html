@@ -1,0 +1,145 @@
+<div class="gallery-page">
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div>
+      <button class="back-button" (click)="backToDashboard.emit()">
+        ← Back to Dashboard
+      </button>
+
+      <h1>Gallery Management</h1>
+      <p>Add and manage Sports Club photos.</p>
+    </div>
+  </header>
+
+  <!-- Upload Section -->
+  <section class="upload-section">
+    <h2>Add New Photo</h2>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Photo Title</label>
+        <input
+          type="text"
+          [(ngModel)]="title"
+          placeholder="Enter photo title"
+          [disabled]="uploading">
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select
+          [(ngModel)]="category"
+          [disabled]="uploading">
+
+          <option value="Events">Events</option>
+          <option value="Sports">Sports</option>
+          <option value="Training">Training</option>
+          <option value="Facilities">Facilities</option>
+
+        </select>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Select Photo</label>
+
+        <input
+          id="galleryImage"
+          type="file"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+          [disabled]="uploading">
+
+        <small>Maximum image size: 5 MB</small>
+      </div>
+
+    </div>
+
+    <!-- Image Preview -->
+    @if (previewUrl) {
+      <div class="preview-section">
+        <h3>Image Preview</h3>
+
+        <img
+          [src]="previewUrl"
+          alt="Selected gallery photo">
+      </div>
+    }
+
+    <!-- Upload Button -->
+    <button
+      class="add-button"
+      (click)="addPhoto()"
+      [disabled]="uploading">
+
+      {{ uploading ? 'Uploading...' : '+ Add Photo' }}
+
+    </button>
+
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Gallery Photos</h2>
+        <p>{{ galleryItems.length }} photos available</p>
+      </div>
+    </div>
+
+    <!-- Loading Message -->
+    @if (loading) {
+      <p>Loading gallery photos...</p>
+    }
+
+    <!-- Gallery Grid -->
+    @if (!loading) {
+      <div class="gallery-grid">
+
+        @for (item of galleryItems; track item.id) {
+
+          <div class="gallery-card">
+
+            <img
+              [src]="item.imageUrl"
+              [alt]="item.title">
+
+            <div class="photo-details">
+
+              <span class="category">
+                {{ item.category }}
+              </span>
+
+              <h3>{{ item.title }}</h3>
+
+              <button
+                class="delete-button"
+                (click)="deletePhoto(item.id)"
+                [disabled]="deletingPhotoId === item.id">
+
+                {{
+                  deletingPhotoId === item.id
+                    ? 'Deleting...'
+                    : 'Delete'
+                }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+        } @empty {
+
+          <p>No photos added yet.</p>
+
+        }
+
+      </div>
+    }
+
+  </section>
+
+</div>

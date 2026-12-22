@@ -1,0 +1,25 @@
+<section class="profile-page section-space page-width">
+  <p class="eyebrow">MEMBER PROFILE</p><h1>Your details,<br /><em>in your hands.</em></h1>
+  @if (loading) { <p class="state-message">Loading your profile…</p> }
+  @if (message) { <p class="notice" [class.notice-error]="error" [class.notice-success]="!error" role="status">{{ message }}</p> }
+  <div class="dashboard-grid">
+    <section class="dashboard-panel">
+      <h2>Personal information</h2>
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+        <label for="profile-name">Full name</label><input id="profile-name" formControlName="name" autocomplete="name" />
+        <label for="profile-mobile">Mobile number</label><input id="profile-mobile" formControlName="mobile" autocomplete="tel" />
+        <button class="button button-dark" type="submit" [disabled]="saving || loading">{{ saving ? 'Saving…' : 'Save profile' }}</button>
+      </form>
+    </section>
+    <section class="dashboard-panel">
+      <h2>Change password</h2>
+      <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+        <label for="current-password">Current password</label><input id="current-password" type="password" formControlName="currentPassword" autocomplete="current-password" />
+        <label for="new-password">New password</label><input id="new-password" type="password" formControlName="newPassword" autocomplete="new-password" />
+        @if (passwordForm.controls.newPassword.touched && passwordForm.controls.newPassword.invalid) { <p class="field-error">Use 10+ characters with uppercase, lowercase, a number, and a symbol.</p> }
+        <button class="button button-dark" type="submit" [disabled]="saving">{{ saving ? 'Saving…' : 'Change password' }}</button>
+      </form>
+    </section>
+  </div>
+  <a routerLink="/dashboard" class="text-link">← Back to member dashboard</a>
+</section>

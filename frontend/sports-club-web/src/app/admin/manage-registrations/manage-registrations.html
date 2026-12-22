@@ -1,0 +1,147 @@
+
+<div class="registrations-admin">
+
+  <header class="page-header">
+    <div>
+      <button class="back-btn" (click)="backToDashboard.emit()">
+        ← Back to Dashboard
+      </button>
+
+      <h1>Registration Management</h1>
+      <p>View and manage membership and event registrations.</p>
+    </div>
+  </header>
+
+  <section class="summary-grid">
+
+    <div class="summary-card">
+      <span>📋</span>
+      <p>Total Registrations</p>
+      <h2>{{ registrations.length }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <span>👤</span>
+      <p>Membership Registrations</p>
+      <h2>{{ membershipCount }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <span>🏆</span>
+      <p>Event Registrations</p>
+      <h2>{{ eventCount }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <span>👥</span>
+      <p>Registered Members</p>
+      <h2>{{ registeredMembersCount }}</h2>
+    </div>
+
+  </section>
+
+  <section class="registrations-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>All Registrations</h2>
+        <p>View membership and event registration details.</p>
+      </div>
+    </div>
+
+    <div class="filters">
+
+      <input
+        type="text"
+        name="searchText"
+        [(ngModel)]="searchText"
+        placeholder="Search by name, email or mobile..."
+      />
+
+      <select name="selectedType" [(ngModel)]="selectedType">
+        <option value="All">All Types</option>
+        <option value="Membership">Membership</option>
+        <option value="Event">Event</option>
+      </select>
+
+    </div>
+
+    @if (loading) {
+      <p>Loading registrations...</p>
+    }
+
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    @if (!loading && !errorMessage) {
+
+      <div class="table-wrapper">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Member Details</th>
+              <th>Sport</th>
+              <th>Registration Type</th>
+              <th>Event</th>
+              <th>Registration Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (registration of filteredRegistrations; track registration.id) {
+              <tr>
+
+                <td>
+                  <strong>{{ registration.name }}</strong>
+                  <small>{{ registration.email }}</small>
+                  <small>{{ registration.mobile }}</small>
+                </td>
+
+                <td>{{ registration.sport }}</td>
+
+                <td>{{ registration.type }}</td>
+
+                <td>{{ registration.eventName || '-' }}</td>
+
+                <td>
+                  {{ registration.registeredAtUtc | date:'dd MMM yyyy' }}
+                </td>
+
+                <td>
+                  <span class="status approved">
+                    Registered
+                  </span>
+                </td>
+
+                <td>
+                  <button
+                    class="reject-btn"
+                    (click)="deleteRegistration(registration.id)"
+                  >
+                    Delete
+                  </button>
+                </td>
+
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="empty-message">
+                  No registrations found.
+                </td>
+              </tr>
+            }
+
+          </tbody>
+        </table>
+
+      </div>
+    }
+
+  </section>
+
+</div>

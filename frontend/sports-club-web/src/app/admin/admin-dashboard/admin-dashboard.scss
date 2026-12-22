@@ -1,0 +1,55 @@
+:host { display: block; min-height: calc(100vh - 54px); color: var(--club-ink); }
+* { box-sizing: border-box; }
+.admin-layout { display: flex; min-height: calc(100vh - 54px); background: var(--club-canvas); }
+.sidebar { position: sticky; top: 0; display: flex; flex: 0 0 252px; flex-direction: column; width: 252px; height: calc(100vh - 54px); padding: 23px 15px 17px; color: #eaf0f6; background: var(--club-navy); }
+.sidebar-logo { display: flex; align-items: center; gap: 10px; margin: 0 7px 28px; font-size: 15px; font-weight: 850; letter-spacing: .08em; }
+.sidebar-logo svg { width: 32px; height: 32px; fill: var(--club-accent); }
+.sidebar-logo svg path + path { fill: #fff; }
+.menu-heading { margin: 0 10px 8px; color: #8d9aac; font-size: 9px; font-weight: 850; letter-spacing: .15em; }
+.menu-heading-spaced { margin-top: 20px; }
+.menu-item { width: 100%; margin: 2px 0; padding: 10px 11px; border: 0; border-radius: 9px; color: #c7d0dc; background: transparent; text-align: left; font-size: 11px; font-weight: 700; cursor: pointer; transition: background .16s ease, color .16s ease; }
+.menu-item:hover { color: #fff; background: rgba(255,255,255,.07); }
+.menu-item.active { color: var(--club-navy); background: var(--club-accent); }
+.back-button { margin-top: auto; padding: 10px 12px; border: 1px solid #405068; border-radius: 10px; color: #d7dfe9; background: transparent; text-align: left; font-size: 11px; font-weight: 700; cursor: pointer; }
+.back-button:hover { border-color: #9babba; color: #fff; }
+.main-content { flex: 1; min-width: 0; padding: clamp(20px, 3vw, 36px); }
+.topbar, .topbar-title { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.topbar { margin-bottom: 24px; }
+.topbar h2 { margin: 0 0 5px; font-size: clamp(22px, 2.4vw, 29px); letter-spacing: -.035em; }
+.topbar p, .table-heading > div > p:last-child { margin: 0; color: var(--club-muted); font-size: 11px; }
+.admin-profile { display: flex; align-items: center; gap: 10px; padding: 7px 11px; border: 1px solid var(--club-line); border-radius: 12px; background: #fff; }
+.admin-profile > span { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 50%; color: var(--club-navy); background: #edf2e4; }
+.admin-profile strong, .admin-profile small { display: block; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-profile strong { font-size: 10px; }
+.admin-profile small { margin-top: 3px; color: var(--club-muted); font-size: 9px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.stat-card { min-width: 0; padding: 17px; border: 1px solid var(--club-line); border-radius: var(--club-radius-md); background: #fff; box-shadow: var(--club-shadow-card); }
+.stat-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; color: #435b15; background: #eff5da; font-size: 17px; }
+.stat-card p { margin: 14px 0 5px; color: var(--club-muted); font-size: 10px; font-weight: 700; }
+.stat-card h2 { margin: 0; color: var(--club-ink); font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.04em; }
+.table-section { margin-top: 18px; padding: clamp(16px, 2.3vw, 24px); border: 1px solid var(--club-line); border-radius: var(--club-radius-md); background: #fff; box-shadow: var(--club-shadow-card); }
+.table-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+.table-heading h2 { margin: 5px 0; font-size: 16px; }
+.eyebrow { margin: 0; color: #78838e; font-size: 9px; font-weight: 850; letter-spacing: .14em; }
+.table-wrapper { width: 100%; overflow-x: auto; }
+table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; }
+th { padding: 10px 11px; color: var(--club-muted); background: #f7f9fa; font-size: 9px; letter-spacing: .07em; text-transform: uppercase; }
+td { padding: 12px 11px; border-bottom: 1px solid var(--club-line); font-size: 11px; }
+td small { display: block; margin-top: 3px; color: var(--club-muted); }
+.dashboard-state { padding: 14px 2px; color: var(--club-muted); font-size: 12px; }
+.dashboard-error { color: var(--club-danger); }
+.sidebar-scrim, .mobile-menu-toggle { display: none; }
+@media (max-width: 1050px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .sidebar { position: fixed; z-index: 51; top: 48px; left: 0; height: calc(100dvh - 48px); transform: translateX(-105%); transition: transform .2s ease; box-shadow: 12px 0 35px rgba(0,0,0,.2); }
+  .sidebar.mobile-open { transform: translateX(0); }
+  .sidebar-scrim { position: fixed; z-index: 50; inset: 48px 0 0; display: block; border: 0; background: rgba(9,18,30,.5); }
+  .main-content { padding: 17px 14px 30px; }
+  .topbar { align-items: flex-start; }
+  .topbar-title { align-items: flex-start; justify-content: flex-start; gap: 10px; }
+  .mobile-menu-toggle { display: inline-grid; flex: 0 0 36px; width: 36px; height: 35px; place-items: center; border: 1px solid var(--club-line); border-radius: 9px; color: var(--club-ink); background: white; cursor: pointer; }
+  .admin-profile { max-width: 48%; }
+  .admin-profile strong { max-width: 135px; }
+  .table-heading { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 430px) { .stats-grid { gap: 8px; } .stat-card { padding: 12px; } .stat-card p { font-size: 9px; } .admin-profile small { display: none; } }

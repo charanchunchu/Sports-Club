@@ -1,0 +1,10 @@
+<section class="page-hero page-hero-gallery"><div class="page-width page-hero-copy"><p class="eyebrow eyebrow-light">THE NORTHSTAR FEELING</p><h1>Good times,<br /><em>in motion.</em></h1><p>Snapshots from the games, the goals and everything in between.</p></div></section>
+<section class="section-space page-width"><div class="section-topline"><div><p class="eyebrow">CLUB LIFE</p><h2>Captured <em>together.</em></h2></div><p class="section-aside">A little look at what makes this place feel like yours.</p></div>
+  @if (loading) { <p class="state-message" role="status">Loading photos…</p> }
+  @if (errorMessage) { <p class="notice notice-error" role="alert">{{ errorMessage }}</p> }
+  @if (!loading && !items.length && !errorMessage) { <div class="empty-state"><span>▧</span><h3>Our photo wall is getting ready.</h3><p>Club moments will show up here once photos are added to the gallery.</p></div> }
+  @if (items.length) { <div class="gallery-filters" aria-label="Filter gallery by category">@for (category of categories; track category) { <button type="button" [class.active]="selectedCategory === category" (click)="selectedCategory = category">{{ category }}</button> }</div>
+    <div class="gallery-grid">@for (item of filteredItems; track item.id) { <button class="gallery-card" type="button" (click)="showImage(item)" [attr.aria-label]="'Preview ' + item.title"><img [src]="item.imageUrl" [alt]="item.title" loading="lazy" /><span class="gallery-card-overlay"><span><small>{{ item.category }}</small><strong>{{ item.title }}</strong></span><i aria-hidden="true">↗</i></span></button> }</div>
+  }
+</section>
+@if (selectedImage; as image) { <div class="lightbox-backdrop" role="presentation" (click)="closeImage()"><div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="image.title" (click)="$event.stopPropagation()"><button class="lightbox-close" type="button" aria-label="Close image preview" (click)="closeImage()">×</button><img [src]="image.imageUrl" [alt]="image.title" /><div><span>{{ image.category }}</span><strong>{{ image.title }}</strong></div></div></div> }

@@ -1,0 +1,14 @@
+<section class="reports-page">
+  <button type="button" class="back-button" (click)="backToDashboard.emit()">← Dashboard</button>
+  <h1>Reports &amp; analytics</h1>
+  <form (ngSubmit)="load()"><label>From <input type="date" name="from" [(ngModel)]="from" /></label><label>To <input type="date" name="to" [(ngModel)]="to" /></label><button type="submit">Apply dates</button></form>
+  @if (loading) { <p>Loading reports…</p> }
+  @if (error) { <p role="alert">{{ error }}</p> }
+  @if (report) {
+    <div class="report-grid">
+      <section><h2>Membership growth &amp; registrations</h2>@for (item of report.monthlyRegistrations; track item.year + '-' + item.month + '-' + item.type) { <p>{{ item.year }}-{{ item.month | number:'2.0' }} · {{ item.type }} <strong>{{ item.count }}</strong></p> }@if (!report.monthlyRegistrations.length) { <p>No registrations in this date range.</p> }</section>
+      <section><h2>Members by sport</h2>@for (item of report.sportDistribution; track item.sport) { <p>{{ item.sport }} <strong>{{ item.count }}</strong></p> }@if (!report.sportDistribution.length) { <p>No member data available.</p> }</section>
+      <section><h2>Event participation</h2>@for (item of report.eventParticipation; track item.eventName) { <p>{{ item.eventName }} <strong>{{ item.count }}</strong></p> }@if (!report.eventParticipation.length) { <p>No event registrations in this date range.</p> }</section>
+    </div>
+  }
+</section>

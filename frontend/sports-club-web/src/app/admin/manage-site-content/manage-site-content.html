@@ -1,0 +1,16 @@
+<section class="site-content-page">
+  <header class="content-heading"><div><p class="eyebrow">PUBLIC WEBSITE</p><h1>Website content</h1><p>Edit club details and key homepage text. Changes are saved to the club database.</p></div><button class="club-btn" type="button" (click)="backToDashboard.emit()">← Overview</button></header>
+  @if (loading) { <p class="site-state">Loading editable content…</p> }
+  @if (error) { <p class="site-alert site-error" role="alert">{{ error }}</p> }
+  @if (success) { <p class="site-alert site-success" role="status">{{ success }}</p> }
+  <div class="site-content-grid">
+    @for (field of fields; track field.key) {
+      <section class="site-field-card club-card">
+        <label [for]="'content-' + field.key">{{ field.label }} <span class="optional">Optional</span></label>
+        @if (field.multiline) { <textarea [id]="'content-' + field.key" [(ngModel)]="values[field.key]" [name]="field.key" rows="4" [placeholder]="'Enter ' + field.label.toLowerCase()"></textarea> }
+        @else { <input [id]="'content-' + field.key" [(ngModel)]="values[field.key]" [name]="field.key" [type]="field.key === 'ClubEmail' ? 'email' : 'text'" [placeholder]="'Enter ' + field.label.toLowerCase()" /> }
+        <button class="club-btn club-btn-accent" type="button" [disabled]="savingKey !== null" (click)="save(field.key)">{{ savingKey === field.key ? 'Saving…' : 'Save field' }}</button>
+      </section>
+    }
+  </div>
+</section>
