@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectorRef, Component, EventEmitter, Output, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { AdminUserRolesService, ManagedUserRole, RoleChangeAudit } from '../../services/admin-user-roles.service';
 
 @Component({
@@ -12,9 +13,9 @@ import { AdminUserRolesService, ManagedUserRole, RoleChangeAudit } from '../../s
   styleUrl: './manage-user-roles.scss'
 })
 export class ManageUserRoles {
-  @Output() backToDashboard = new EventEmitter<void>();
   private readonly rolesService = inject(AdminUserRolesService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly route = inject(ActivatedRoute);
 
   users: ManagedUserRole[] = [];
   audit: RoleChangeAudit[] = [];
@@ -27,7 +28,11 @@ export class ManageUserRoles {
   error = '';
   success = '';
 
-  constructor() { this.load(); this.loadAudit(); }
+  constructor() {
+    this.search = this.route.snapshot.queryParamMap.get('search') ?? '';
+    this.load();
+    this.loadAudit();
+  }
 
   load(): void {
     this.loading = true;

@@ -1,116 +1,23 @@
-
-<div class="sports-admin">
-
-  <header class="page-header">
-    <div>
-      <button class="back-btn" (click)="backToDashboard.emit()">
-        ← Back to Dashboard
-      </button>
-
-      <h1>Manage Sports</h1>
-      <p>Add, update and manage sports available in your club.</p>
-    </div>
-
-    <div class="total-count">
-      <strong>{{ sports.length }}</strong>
-      <span>Total Sports</span>
-    </div>
-  </header>
-
+<section class="sports-admin admin-module-page">
+  <header class="page-header"><div><p class="eyebrow">CLUB MANAGEMENT</p><h2>Sports</h2><p>Manage the activities members can join.</p></div><div class="total-count"><strong>{{ sports.length }}</strong><span>Sports</span></div></header>
+  @if (errorMessage) { <p class="admin-inline-alert admin-inline-error" role="alert">{{ errorMessage }}</p> }
+  @if (successMessage) { <p class="admin-inline-alert admin-inline-success" role="status">{{ successMessage }}</p> }
   <div class="content-grid">
-
-    <section class="form-card">
-      <h2>{{ editingId !== null ? 'Edit Sport' : 'Add New Sport' }}</h2>
-
+    <section class="form-card admin-panel">
+      <header class="module-card-heading"><div><p class="eyebrow">{{ editingId !== null ? 'UPDATE CATALOG' : 'NEW LISTING' }}</p><h3>{{ editingId !== null ? 'Edit sport' : 'Add a sport' }}</h3></div></header>
       <form (ngSubmit)="saveSport()">
-
-        <label>Sport Name</label>
-        <input
-          type="text"
-          name="sportName"
-          [(ngModel)]="sportName"
-          placeholder="Example: Volleyball"
-          required
-        />
-
-        <label>Sport Icon (Emoji)</label>
-        <input
-          type="text"
-          name="sportIcon"
-          [(ngModel)]="sportIcon"
-          placeholder="Example: 🏐"
-          required
-        />
-
-        <label>Description</label>
-        <textarea
-          name="sportDescription"
-          [(ngModel)]="sportDescription"
-          placeholder="Enter sport description"
-          rows="4"
-          required
-        ></textarea>
-
-        <button type="submit" class="save-btn">
-          {{ editingId !== null ? 'Update Sport' : 'Add Sport' }}
-        </button>
-
-        @if (editingId !== null) {
-          <button
-            type="button"
-            class="cancel-btn"
-            (click)="resetForm()"
-          >
-            Cancel Edit
-          </button>
-        }
-
+        <label for="sport-name">Sport name <span class="required-mark">*</span></label><input id="sport-name" type="text" name="sportName" [(ngModel)]="sportName" maxlength="100" placeholder="e.g. Volleyball" required />
+        <label for="sport-icon">Icon <span class="optional-mark">Optional</span></label><input id="sport-icon" type="text" name="sportIcon" [(ngModel)]="sportIcon" maxlength="20" placeholder="e.g. 🏐" />
+        <label for="sport-description">Description <span class="required-mark">*</span></label><textarea id="sport-description" name="sportDescription" [(ngModel)]="sportDescription" maxlength="500" placeholder="A short description for members" rows="4" required></textarea>
+        @if (editingId !== null) { <label class="admin-checkbox"><input type="checkbox" name="sportActive" [(ngModel)]="sportIsActive" /> Available for new members</label> }
+        <div class="form-actions"><button type="submit" class="save-btn" [disabled]="isSaving">{{ isSaving ? 'Saving…' : editingId !== null ? 'Save changes' : 'Add sport' }}</button>@if (editingId !== null) { <button type="button" class="cancel-btn" [disabled]="isSaving" (click)="resetForm()">Cancel</button> }</div>
       </form>
     </section>
-
-    <section class="sports-list">
-      <h2>Available Sports</h2>
-
-      @if (isLoading) {
-  <p>Loading sports...</p>
-}
-
-@if (errorMessage) {
-  <p class="error-message">{{ errorMessage }}</p>
-}
-
-      @for (sport of sports; track sport.id) {
-        <article class="sport-item">
-
-          <div class="sport-icon">{{ sport.icon }}</div>
-
-          <div class="sport-info">
-            <h3>{{ sport.name }}</h3>
-            <p>{{ sport.description }}</p>
-          </div>
-
-          <div class="sport-actions">
-            <button
-              class="edit-btn"
-              (click)="editSport(sport)"
-            >
-              Edit
-            </button>
-
-            <button
-              class="delete-btn"
-              (click)="deleteSport(sport.id)"
-            >
-              Delete
-            </button>
-          </div>
-
-        </article>
-      } @empty {
-        <p>No sports available. Add your first sport!</p>
-      }
-
+    <section class="sports-list admin-panel">
+      <header class="module-card-heading"><div><p class="eyebrow">CLUB CATALOG</p><h3>All sports <span class="count-chip">{{ filteredSports.length }}</span></h3></div><input class="module-search" type="search" name="sportSearch" [(ngModel)]="searchText" placeholder="Search sports" aria-label="Search sports" /></header>
+      @if (isLoading) { <p class="admin-empty-state">Loading sports…</p> }
+      @if (!isLoading && !filteredSports.length) { <p class="admin-empty-state">{{ searchText ? 'No sports match your search.' : 'No sports yet. Add the first activity.' }}</p> }
+      @for (sport of filteredSports; track sport.id) { <article class="sport-item"><div class="sport-icon">{{ sport.icon || '✦' }}</div><div class="sport-info"><h4>{{ sport.name }}</h4><p>{{ sport.description }}</p></div><span class="admin-status" [class.status-inactive]="!sport.isActive">{{ sport.isActive ? 'Active' : 'Inactive' }}</span><div class="sport-actions"><button type="button" class="edit-btn" (click)="editSport(sport)">Edit</button><button type="button" class="status-btn" [disabled]="isSaving" (click)="toggleActive(sport)">{{ sport.isActive ? 'Deactivate' : 'Activate' }}</button><button type="button" class="delete-btn" [disabled]="deletingId === sport.id" (click)="deleteSport(sport)">{{ deletingId === sport.id ? 'Deleting…' : 'Delete' }}</button></div></article> }
     </section>
-
   </div>
-</div>
+</section>

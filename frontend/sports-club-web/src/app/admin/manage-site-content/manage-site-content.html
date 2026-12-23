@@ -1,5 +1,5 @@
 <section class="site-content-page">
-  <header class="content-heading"><div><p class="eyebrow">PUBLIC WEBSITE</p><h1>Website content</h1><p>Edit club details and key homepage text. Changes are saved to the club database.</p></div><button class="club-btn" type="button" (click)="backToDashboard.emit()">← Overview</button></header>
+  <header class="content-heading"><div><p class="eyebrow">PUBLIC WEBSITE</p><h1>Website content</h1><p>Edit club details and key homepage text. Changes are saved to the club database.</p></div></header>
   @if (loading) { <p class="site-state">Loading editable content…</p> }
   @if (error) { <p class="site-alert site-error" role="alert">{{ error }}</p> }
   @if (success) { <p class="site-alert site-success" role="status">{{ success }}</p> }

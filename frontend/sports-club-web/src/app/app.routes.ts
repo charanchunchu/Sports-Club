@@ -18,6 +18,25 @@ export const routes: Routes = [
 			{ path: 'profile', canActivate: [memberGuard], loadComponent: () => import('./public/profile/profile-page').then((module) => module.ProfilePage) }
 		]
 	},
-	{ path: 'admin', canActivate: [adminGuard], loadComponent: () => import('./admin/admin-shell').then((module) => module.AdminShell) },
+	{
+		path: 'admin',
+		canActivate: [adminGuard],
+		canActivateChild: [adminGuard],
+		loadComponent: () => import('./admin/admin-shell').then((module) => module.AdminShell),
+		children: [
+			{ path: '', pathMatch: 'full', redirectTo: 'overview' },
+			{ path: 'overview', loadComponent: () => import('./admin/admin-dashboard/admin-dashboard').then((module) => module.AdminDashboard), data: { title: 'Overview', breadcrumb: 'Dashboard' } },
+			{ path: 'sports', loadComponent: () => import('./admin/manage-sports/manage-sports').then((module) => module.ManageSports), data: { title: 'Sports', breadcrumb: 'Club / Sports' } },
+			{ path: 'events', loadComponent: () => import('./admin/manage-events/manage-events').then((module) => module.ManageEvents), data: { title: 'Events', breadcrumb: 'Club / Events' } },
+			{ path: 'members', loadComponent: () => import('./admin/manage-members/manage-members').then((module) => module.ManageMembers), data: { title: 'Members', breadcrumb: 'People / Members' } },
+			{ path: 'registrations', loadComponent: () => import('./admin/manage-registrations/manage-registrations').then((module) => module.ManageRegistrations), data: { title: 'Registrations', breadcrumb: 'People / Registrations' } },
+			{ path: 'gallery', loadComponent: () => import('./admin/manage-gallery/manage-gallery').then((module) => module.ManageGallery), data: { title: 'Gallery', breadcrumb: 'Website / Gallery' } },
+			{ path: 'website-content', loadComponent: () => import('./admin/manage-site-content/manage-site-content').then((module) => module.ManageSiteContent), data: { title: 'Website content', breadcrumb: 'Website / Content' } },
+			{ path: 'users', loadComponent: () => import('./admin/manage-user-roles/manage-user-roles').then((module) => module.ManageUserRoles), data: { title: 'User & roles', breadcrumb: 'Administration / Access' } },
+			{ path: 'messages', loadComponent: () => import('./admin/manage-contact-messages/manage-contact-messages').then((module) => module.ManageContactMessages), data: { title: 'Contact messages', breadcrumb: 'Inbox' } },
+			{ path: 'reports', loadComponent: () => import('./admin/reports/reports-page').then((module) => module.ReportsPage), data: { title: 'Reports', breadcrumb: 'Insights' } },
+			{ path: '**', redirectTo: 'overview' }
+		]
+	},
 	{ path: '**', redirectTo: '' }
 ];

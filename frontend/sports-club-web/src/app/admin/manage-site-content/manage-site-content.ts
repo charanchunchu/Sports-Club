@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, EventEmitter, Output, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SiteContent, SiteContentKey, SiteContentService } from '../../services/site-content.service';
 
@@ -24,7 +24,6 @@ const fields: { key: SiteContentKey; label: string; multiline?: boolean }[] = [
   styleUrl: './manage-site-content.scss'
 })
 export class ManageSiteContent {
-  @Output() backToDashboard = new EventEmitter<void>();
   readonly fields = fields;
   values: SiteContent = {};
   loading = false;

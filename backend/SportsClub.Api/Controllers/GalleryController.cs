@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using SportsClub.Api.Data;
 using SportsClub.Api.Models;
 using SportsClub.Api.Services;
+using System.ComponentModel.DataAnnotations;
 
 namespace SportsClub.Api.Controllers;
 
@@ -119,6 +120,18 @@ public class GalleryController : ControllerBase
             new { id = galleryItem.Id }, galleryItem);
     }
 
+    [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Update(int id, UpdateGalleryItemRequest request)
+    {
+        var item = await _context.GalleryItems.FindAsync(id);
+        if (item is null) return NotFound(new { message = "Gallery item not found." });
+        item.Title = request.Title.Trim();
+        item.Category = request.Category.Trim();
+        await _context.SaveChangesAsync();
+        return Ok(item);
+    }
+
     [HttpDelete("{id:int}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
@@ -173,4 +186,10 @@ public class GalleryUploadRequest
     public string Title { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty;
     public IFormFile? Image { get; set; }
+}
+
+public sealed class UpdateGalleryItemRequest
+{
+    [Required, StringLength(120, MinimumLength = 1)] public string Title { get; set; } = string.Empty;
+    [Required, StringLength(80, MinimumLength = 1)] public string Category { get; set; } = string.Empty;
 }

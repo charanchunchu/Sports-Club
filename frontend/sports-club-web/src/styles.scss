@@ -1,4 +1,5 @@
 @use './app/public/public-theme';
+@use './app/admin/admin-shell-theme';
 
 :root {
 	--club-navy: #101c2d;
@@ -134,4 +135,100 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 	.members-admin .page-header, .registrations-admin .page-header, .sports-admin .page-header, .events-admin .page-header, .gallery-page .page-header { align-items: flex-start; }
 	.members-admin .summary-grid, .registrations-admin .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.members-admin .actions { display: flex; flex-wrap: wrap; gap: 5px; }
+}
+
+.admin-module-page { width:100%; min-width:0; margin:0 auto; padding:clamp(18px,2.7vw,34px); color:var(--club-ink); background:var(--club-canvas); }
+.admin-module-page .page-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 20px; }
+.admin-module-page .page-header h2 { margin:5px 0; font-size:clamp(23px,2.6vw,30px); letter-spacing:-.03em; }
+.admin-module-page .page-header p:not(.eyebrow) { margin:0; color:var(--club-muted); font-size:11px; }
+.admin-module-page .eyebrow { margin:0; color:#7c8793; font-size:9px; font-weight:850; letter-spacing:.14em; }
+.admin-module-page .total-count { display:flex; align-items:center; gap:9px; padding:9px 13px; border:1px solid var(--club-line); border-radius:11px; color:var(--club-muted); background:#fff; font-size:10px; }
+.admin-module-page .total-count strong { color:var(--club-ink); font-size:19px; }
+.admin-panel,.members-admin .members-section,.registrations-admin .registrations-section,.gallery-page .upload-section,.gallery-page .gallery-section { min-width:0; padding:clamp(15px,2vw,22px); border:1px solid var(--club-line); border-radius:var(--club-radius-md); background:#fff; box-shadow:var(--club-shadow-card); }
+.admin-module-page .content-grid { display:grid; grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr); align-items:start; gap:14px; }
+.admin-module-page .module-card-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:15px; }
+.admin-module-page .module-card-heading h3 { margin:5px 0 0; color:var(--club-ink); font-size:15px; }
+.admin-module-page .count-chip { display:inline-grid; min-width:21px; height:21px; margin-left:5px; padding:0 6px; place-items:center; border-radius:99px; color:#4a611d; background:#edf3d9; font-size:10px; vertical-align:middle; }
+.admin-module-page .form-card form { display:grid; gap:8px; }
+.admin-module-page .form-card label { margin-top:3px; color:#3e4a59; font-size:10px; font-weight:780; }
+.admin-module-page input,.admin-module-page select,.admin-module-page textarea { width:100%; min-width:0; min-height:40px; padding:9px 11px; border:1px solid #dfe5eb; border-radius:9px; color:var(--club-ink); background:#fff; font:inherit; font-size:11px; }
+.admin-module-page textarea { resize:vertical; }
+.admin-module-page input:focus,.admin-module-page select:focus,.admin-module-page textarea:focus { outline:0; border-color:#afc56e; box-shadow:var(--club-focus-ring); }
+.admin-module-page .module-search { min-width:170px; }
+.admin-module-page .listing-filters { display:flex; flex-wrap:wrap; gap:8px; }
+.admin-module-page .form-actions,.admin-module-page .actions,.admin-module-page .sport-actions,.admin-module-page .event-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.admin-module-page button { min-height:33px; padding:7px 10px; border:0; border-radius:8px; font:inherit; font-size:10px; font-weight:780; cursor:pointer; }
+.admin-module-page button:disabled { opacity:.58; cursor:not-allowed; }
+.admin-access-link { display:inline-flex; min-height:33px; align-items:center; justify-content:center; padding:7px 9px; border:1px solid #dfe7ce; border-radius:8px; color:#405816; background:#f3f7e8; font-size:9px; font-weight:800; text-decoration:none; white-space:nowrap; }
+.admin-access-link:hover { border-color:#c5d786; background:#edf3d9; }
+.registration-row-actions { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.admin-module-page .save-btn { color:#172235; background:var(--club-accent); }
+.admin-module-page .cancel-btn { color:#536170; background:#edf0f3; }
+.admin-module-page .edit-btn,.admin-module-page .view-btn { color:#2d4d70; background:#e9f0f7; }
+.admin-module-page .status-btn { color:#53631b; background:#f0f4e3; }
+.admin-module-page .delete-btn,.admin-module-page .reject-btn { color:#a13d47; background:#fbecee; }
+.admin-module-page .sport-item,.admin-module-page .event-item { display:flex; align-items:center; gap:11px; padding:12px 0; border-bottom:1px solid var(--club-line); }
+.admin-module-page .sport-item:last-child,.admin-module-page .event-item:last-child { border-bottom:0; }
+.admin-module-page .sport-icon,.admin-module-page .event-icon { display:grid; width:35px; height:35px; flex:0 0 35px; place-items:center; border-radius:10px; color:#405816; background:#eff5da; font-size:17px; }
+.admin-module-page .sport-info,.admin-module-page .event-info { flex:1; min-width:0; }
+.admin-module-page .sport-info h4,.admin-module-page .event-info h4 { margin:0 0 4px; font-size:12px; }
+.admin-module-page .sport-info p,.admin-module-page .event-info p { margin:3px 0; color:var(--club-muted); font-size:10px; line-height:1.45; }
+.admin-status { display:inline-flex; flex:0 0 auto; padding:5px 8px; border-radius:99px; color:#17684d; background:#e6f4ed; font-size:9px; font-weight:820; }
+.status-inactive { color:#8b5a11!important; background:#fbf1dc!important; }
+.status-complete { color:#415b87!important; background:#eaf0f9!important; }
+.admin-empty-state { padding:20px 4px; color:var(--club-muted); font-size:11px; }
+.admin-inline-alert { padding:10px 13px; margin:0 0 12px; border-radius:9px; font-size:11px; }
+.admin-inline-error { color:#96343e; background:#fbeaec; }
+.admin-inline-success { color:#17684d; background:#e6f4ed; }
+.required-mark { color:var(--club-danger); }
+.optional-mark { margin-left:7px; color:var(--club-muted); font-size:9px; font-weight:550; }
+.admin-checkbox { display:flex; align-items:center; gap:8px; margin:7px 0; color:#536170; font-size:10px; }
+.admin-checkbox input { width:15px; min-height:15px; }
+.event-form-two { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.event-form-two>div { display:grid; gap:8px; }
+.members-admin .summary-grid,.registrations-admin .summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 14px; }
+.members-admin .summary-card,.registrations-admin .summary-card { padding:14px; border:1px solid var(--club-line); border-radius:12px; background:#fff; }
+.members-admin .summary-card span,.registrations-admin .summary-card span { font-size:16px; }
+.members-admin .summary-card p,.registrations-admin .summary-card p { margin:8px 0 3px; color:var(--club-muted); font-size:9px; }
+.members-admin .summary-card h3,.registrations-admin .summary-card h2 { margin:0; color:var(--club-ink); font-size:20px; }
+.members-admin .members-section,.registrations-admin .registrations-section { margin:0; }
+.members-admin .table-wrapper,.registrations-admin .table-wrapper { width:100%; overflow-x:auto; }
+.members-admin table,.registrations-admin table { width:100%; min-width:650px; border-collapse:collapse; text-align:left; }
+.members-admin th,.registrations-admin th { padding:10px; color:var(--club-muted); background:#f7f9fa; font-size:9px; text-transform:uppercase; letter-spacing:.07em; }
+.members-admin td,.registrations-admin td { padding:11px 10px; border-bottom:1px solid var(--club-line); font-size:10px; }
+.members-admin td small,.registrations-admin td small { display:block; margin-top:3px; color:var(--club-muted); }
+.module-pagination { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:12px; color:var(--club-muted); font-size:10px; }
+.module-pagination>div { display:flex; gap:6px; }
+.module-pagination button { border:1px solid var(--club-line); color:#465364; background:#fff; }
+.members-admin .modal-backdrop { position:fixed; z-index:90; inset:0; display:grid; place-items:center; padding:16px; background:rgba(9,18,30,.56); }
+.members-admin .member-modal { position:relative; width:min(100%,500px); max-height:90dvh; overflow:auto; padding:22px; border:1px solid var(--club-line); border-radius:18px; background:#fff; box-shadow:0 25px 80px rgba(0,0,0,.24); }
+.member-modal h3 { margin:5px 0 16px; }
+.member-modal .close-btn { position:absolute; top:13px; right:13px; font-size:19px; }
+.member-edit-form { display:grid; gap:8px; }
+.member-edit-form label { margin-top:4px; font-size:10px; font-weight:750; }
+.detail-grid { display:grid; grid-template-columns:120px minmax(0,1fr); gap:10px; margin:17px 0; font-size:11px; }
+.detail-grid span { color:var(--club-muted); }
+.detail-grid strong { overflow-wrap:anywhere; }
+.gallery-page .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+.gallery-page .gallery-card { overflow:hidden; border:1px solid var(--club-line); border-radius:13px; background:#fff; }
+.gallery-page .gallery-card>img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+.gallery-page .photo-details { display:grid; gap:8px; padding:12px; }
+.gallery-page .photo-details h3 { margin:0; font-size:12px; }
+.gallery-page .upload-section,.gallery-page .gallery-section { margin:0 0 14px; }
+.gallery-page .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.gallery-page .form-group { display:grid; gap:7px; }
+.gallery-page .preview-section img { width:min(100%,340px); aspect-ratio:4/3; object-fit:cover; border-radius:12px; }
+@media (max-width:900px) { .admin-module-page .content-grid { grid-template-columns:1fr; } }
+@media (max-width:680px) {
+	.admin-module-page { padding:16px 13px 28px; }
+	.admin-module-page .page-header { align-items:flex-start; }
+	.admin-module-page .module-card-heading { align-items:flex-start; flex-direction:column; }
+	.admin-module-page .listing-filters { width:100%; }
+	.admin-module-page .listing-filters>* { flex:1 1 130px; }
+	.admin-module-page .sport-item,.admin-module-page .event-item { flex-wrap:wrap; align-items:flex-start; }
+	.admin-module-page .sport-actions,.admin-module-page .event-actions { width:100%; margin-left:45px; }
+	.admin-module-page .admin-status { margin-left:auto; }
+	.event-form-two { grid-template-columns:1fr 1fr; }
+	.members-admin .summary-grid,.registrations-admin .summary-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+	.gallery-page .form-grid { grid-template-columns:1fr; }
 }

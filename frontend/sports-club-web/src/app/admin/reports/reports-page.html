@@ -1,5 +1,4 @@
 <section class="reports-page">
-  <button type="button" class="back-button" (click)="backToDashboard.emit()">← Dashboard</button>
   <h1>Reports &amp; analytics</h1>
   <form (ngSubmit)="load()"><label>From <input type="date" name="from" [(ngModel)]="from" /></label><label>To <input type="date" name="to" [(ngModel)]="to" /></label><button type="submit">Apply dates</button></form>
   @if (loading) { <p>Loading reports…</p> }

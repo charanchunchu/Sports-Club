@@ -1,119 +1,23 @@
-<div class="events-admin">
-
-  <header class="page-header">
-    <div>
-      <button class="back-btn" (click)="backToDashboard.emit()">
-        ← Back to Dashboard
-      </button>
-
-      <h1>Manage Events</h1>
-      <p>Create and manage sports club events and tournaments.</p>
-    </div>
-
-    <div class="total-count">
-      <strong>{{ events.length }}</strong>
-      <span>Total Events</span>
-    </div>
-  </header>
-
+<section class="events-admin admin-module-page">
+  <header class="page-header"><div><p class="eyebrow">CLUB MANAGEMENT</p><h2>Events</h2><p>Schedule club sessions and tournaments.</p></div><div class="total-count"><strong>{{ events.length }}</strong><span>Events</span></div></header>
+  @if (errorMessage) { <p class="admin-inline-alert admin-inline-error" role="alert">{{ errorMessage }}</p> }
+  @if (successMessage) { <p class="admin-inline-alert admin-inline-success" role="status">{{ successMessage }}</p> }
   <div class="content-grid">
-
-    <section class="form-card">
-      <h2>{{ editingId !== null ? 'Edit Event' : 'Add New Event' }}</h2>
-
+    <section class="form-card admin-panel"><header class="module-card-heading"><div><p class="eyebrow">{{ editingId !== null ? 'UPDATE SCHEDULE' : 'NEW LISTING' }}</p><h3>{{ editingId !== null ? 'Edit event' : 'Create an event' }}</h3></div></header>
       <form (ngSubmit)="saveEvent()">
-
-        <label>Event Name</label>
-        <input type="text" name="eventTitle" [(ngModel)]="eventTitle" placeholder="Example: Summer Cricket Cup"
-          required />
-
-        <label>Select Sport</label>
-        <select name="selectedSport" [(ngModel)]="selectedSport" required>
-          <option [ngValue]="null">Choose a sport</option>
-
-          @for (sport of sports; track sport.id) {
-          <option [ngValue]="sport.id">{{ sport.name }}</option>
-          }
-        </select>
-
-        <label>Event Date</label>
-        <input type="date" name="eventDate" [(ngModel)]="eventDate" required />
-
-        <label>Event Time</label>
-        <input type="time" name="eventTime" [(ngModel)]="eventTime" required />
-
-        <label>Location</label>
-        <input type="text" name="eventLocation" [(ngModel)]="eventLocation" placeholder="Enter event location"
-          required />
-
-        <label>Description</label>
-        <textarea name="eventDescription" [(ngModel)]="eventDescription" placeholder="Enter event details" rows="3"
-          required></textarea>
-
-        <label>Event Status</label>
-        <select name="eventStatus" [(ngModel)]="eventStatus">
-          <option value="Upcoming">Upcoming</option>
-          <option value="Completed">Completed</option>
-        </select>
-
-        <button type="submit" class="save-btn">
-          {{ editingId !== null ? 'Update Event' : 'Create Event' }}
-        </button>
-
-        @if (editingId !== null) {
-        <button type="button" class="cancel-btn" (click)="resetForm()">
-          Cancel Edit
-        </button>
-        }
-
+        <label for="event-title">Event title <span class="required-mark">*</span></label><input id="event-title" type="text" name="eventTitle" [(ngModel)]="eventTitle" maxlength="150" placeholder="e.g. Summer Cricket Cup" required />
+        <label for="event-sport">Sport <span class="required-mark">*</span></label><select id="event-sport" name="selectedSport" [(ngModel)]="selectedSport" required><option [ngValue]="null">Choose a sport</option>@for (sport of sports; track sport.id) { <option [ngValue]="sport.id">{{ sport.name }}</option> }</select>
+        <div class="event-form-two"><div><label for="event-date">Date <span class="required-mark">*</span></label><input id="event-date" type="date" name="eventDate" [(ngModel)]="eventDate" required /></div><div><label for="event-time">Time <span class="required-mark">*</span></label><input id="event-time" type="time" name="eventTime" [(ngModel)]="eventTime" required /></div></div>
+        <label for="event-location">Location <span class="required-mark">*</span></label><input id="event-location" type="text" name="eventLocation" [(ngModel)]="eventLocation" maxlength="200" placeholder="Venue or court" required />
+        <label for="event-description">Description <span class="required-mark">*</span></label><textarea id="event-description" name="eventDescription" [(ngModel)]="eventDescription" maxlength="1000" placeholder="Event details for members" rows="3" required></textarea>
+        <label for="event-status">Status <span class="required-mark">*</span></label><select id="event-status" name="eventStatus" [(ngModel)]="eventStatus"><option value="Upcoming">Upcoming</option><option value="Completed">Completed</option><option value="Cancelled">Cancelled</option></select>
+        <div class="form-actions"><button type="submit" class="save-btn" [disabled]="isSaving">{{ isSaving ? 'Saving…' : editingId !== null ? 'Save changes' : 'Create event' }}</button>@if (editingId !== null) { <button type="button" class="cancel-btn" [disabled]="isSaving" (click)="resetForm()">Cancel</button> }</div>
       </form>
     </section>
-
-    <section class="events-list">
-
-      <h2>All Events</h2>
-      @if (isLoading) {
-      <p>Loading events...</p>
-      }
-
-      @if (errorMessage) {
-      <p class="error-message">{{ errorMessage }}</p>
-      }
-
-      @for (event of events; track event.id) {
-      <article class="event-item">
-
-        <div class="event-icon">🏆</div>
-
-        <div class="event-info">
-          <span class="status" [class.completed]="event.status === 'Completed'">
-            {{ event.status }}
-          </span>
-
-          <h3>{{ event.title }}</h3>
-
-          <p>🏅 {{ event.sport }}</p>
-          <p>📅 {{ event.date }} at {{ event.time }}</p>
-          <p>📍 {{ event.location }}</p>
-          <p>{{ event.description }}</p>
-        </div>
-
-        <div class="event-actions">
-          <button class="edit-btn" (click)="editEvent(event)">
-            Edit
-          </button>
-
-          <button class="delete-btn" (click)="deleteEvent(event.id)">
-            Delete
-          </button>
-        </div>
-
-      </article>
-      } @empty {
-      <p>No events available. Create your first event!</p>
-      }
-
+    <section class="events-list admin-panel"><header class="module-card-heading"><div><p class="eyebrow">CLUB CALENDAR</p><h3>All events <span class="count-chip">{{ filteredEvents.length }}</span></h3></div><div class="listing-filters"><input class="module-search" type="search" name="eventSearch" [(ngModel)]="searchText" placeholder="Search events" aria-label="Search events"/><select name="statusFilter" [(ngModel)]="statusFilter" aria-label="Filter by event status"><option>All</option><option>Upcoming</option><option>Completed</option><option>Cancelled</option></select></div></header>
+      @if (isLoading) { <p class="admin-empty-state">Loading events…</p> }
+      @if (!isLoading && !filteredEvents.length) { <p class="admin-empty-state">{{ searchText || statusFilter !== 'All' ? 'No events match these filters.' : 'No events yet. Create the first club event.' }}</p> }
+      @for (event of filteredEvents; track event.id) { <article class="event-item"><div class="event-icon">▦</div><div class="event-info"><span class="admin-status" [class.status-complete]="event.status === 'Completed'" [class.status-inactive]="event.status === 'Cancelled'">{{ event.status }}</span><h4>{{ event.title }}</h4><p>{{ event.sport }} <span>·</span> {{ event.date }} at {{ event.time }}</p><p>{{ event.location }}</p><p>{{ event.description }}</p></div><div class="event-actions"><button type="button" class="edit-btn" (click)="editEvent(event)">Edit</button><button type="button" class="delete-btn" [disabled]="deletingId === event.id" (click)="deleteEvent(event)">{{ deletingId === event.id ? 'Deleting…' : 'Delete' }}</button></div></article> }
     </section>
-
   </div>
-</div>
+</section>

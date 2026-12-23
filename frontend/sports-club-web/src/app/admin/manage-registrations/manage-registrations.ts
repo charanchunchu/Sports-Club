@@ -1,15 +1,14 @@
 
 import {
   Component,
-  EventEmitter,
-  Output,
   OnInit,
   ChangeDetectorRef
 } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { API_BASE_URL } from '../../services/api.config';
 
 interface Registration {
@@ -28,13 +27,10 @@ interface Registration {
 @Component({
   selector: 'app-manage-registrations',
   standalone: true,
-  imports: [FormsModule, DatePipe],
-  templateUrl: './manage-registrations.html',
-  styleUrl: './manage-registrations.scss'
+  imports: [FormsModule, DatePipe, RouterLink],
+  templateUrl: './manage-registrations.html'
 })
 export class ManageRegistrations implements OnInit {
-
-  @Output() backToDashboard = new EventEmitter<void>();
 
   private apiUrl = `${API_BASE_URL}/registrations`;
 
@@ -42,9 +38,15 @@ export class ManageRegistrations implements OnInit {
 
   selectedType = 'All';
   searchText = '';
+  fromDate = '';
+  toDate = '';
+  page = 1;
+  pageSize = 20;
 
   loading = false;
   errorMessage = '';
+  successMessage = '';
+  deletingId: number | null = null;
 
   constructor(
     private http: HttpClient,
@@ -66,7 +68,6 @@ export class ManageRegistrations implements OnInit {
         this.cdr.detectChanges();
       },
       error: (error) => {
-        console.error('Error loading registrations:', error);
         this.errorMessage = 'Unable to load registrations. Please try again.';
         this.loading = false;
         this.cdr.detectChanges();
@@ -81,15 +82,27 @@ export class ManageRegistrations implements OnInit {
       const matchesSearch =
         registration.name.toLowerCase().includes(search) ||
         registration.email.toLowerCase().includes(search) ||
-        registration.mobile.includes(search);
+        registration.mobile.includes(search) ||
+        (registration.eventName ?? '').toLowerCase().includes(search);
 
       const matchesType =
         this.selectedType === 'All' ||
         registration.type === this.selectedType;
 
-      return matchesSearch && matchesType;
-    });
+      const date = registration.registeredAtUtc.slice(0, 10);
+      const afterFrom = !this.fromDate || date >= this.fromDate;
+      const beforeTo = !this.toDate || date <= this.toDate;
+
+      return matchesSearch && matchesType && afterFrom && beforeTo;
+    }).sort((a, b) => b.registeredAtUtc.localeCompare(a.registeredAtUtc));
   }
+
+  get pagedRegistrations(): Registration[] {
+    const start = (this.page - 1) * this.pageSize;
+    return this.filteredRegistrations.slice(start, start + this.pageSize);
+  }
+
+  get pageCount(): number { return Math.max(1, Math.ceil(this.filteredRegistrations.length / this.pageSize)); }
 
   get membershipCount(): number {
     return this.registrations.filter(
@@ -110,25 +123,38 @@ export class ManageRegistrations implements OnInit {
   }
 
   deleteRegistration(id: number): void {
+    if (this.deletingId !== null) return;
     const confirmed = confirm(
-      'Are you sure you want to delete this registration?'
+      'Remove this registration record? Membership and event registrations are accepted immediately; this only removes the record.'
     );
 
     if (!confirmed) {
       return;
     }
 
+    this.deletingId = id;
+    this.errorMessage = '';
+    this.successMessage = '';
     this.http.delete(`${this.apiUrl}/${id}`).subscribe({
       next: () => {
+        this.deletingId = null;
         this.registrations = this.registrations.filter(
           r => r.id !== id
         );
-        this.cdr.detectChanges();
+        this.successMessage = 'Registration record removed.';
+        this.page = Math.min(this.page, this.pageCount);
+        this.cdr.markForCheck();
       },
       error: (error) => {
-        console.error('Error deleting registration:', error);
-        alert('Unable to delete registration. Please try again.');
+        this.deletingId = null;
+        this.errorMessage = error instanceof HttpErrorResponse && typeof error.error?.message === 'string'
+          ? error.error.message
+          : 'Unable to remove the registration record.';
+        this.cdr.markForCheck();
       }
     });
   }
+
+  previousPage(): void { if (this.page > 1) this.page--; }
+  nextPage(): void { if (this.page < this.pageCount) this.page++; }
 }

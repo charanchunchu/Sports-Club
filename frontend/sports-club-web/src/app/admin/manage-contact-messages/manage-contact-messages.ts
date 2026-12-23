@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectorRef, Component, EventEmitter, Output, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { API_BASE_URL } from '../../services/api.config';
 
@@ -23,7 +23,6 @@ interface ContactMessage {
   styleUrl: './manage-contact-messages.scss'
 })
 export class ManageContactMessages {
-  @Output() backToDashboard = new EventEmitter<void>();
   private readonly http = inject(HttpClient);
   private readonly cdr = inject(ChangeDetectorRef);
   messages: ContactMessage[] = [];

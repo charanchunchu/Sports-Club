@@ -1,145 +1,18 @@
-<div class="gallery-page">
-
-  <!-- Page Header -->
-  <header class="page-header">
-    <div>
-      <button class="back-button" (click)="backToDashboard.emit()">
-        ← Back to Dashboard
-      </button>
-
-      <h1>Gallery Management</h1>
-      <p>Add and manage Sports Club photos.</p>
-    </div>
-  </header>
-
-  <!-- Upload Section -->
-  <section class="upload-section">
-    <h2>Add New Photo</h2>
-
-    <div class="form-grid">
-
-      <div class="form-group">
-        <label>Photo Title</label>
-        <input
-          type="text"
-          [(ngModel)]="title"
-          placeholder="Enter photo title"
-          [disabled]="uploading">
-      </div>
-
-      <div class="form-group">
-        <label>Category</label>
-        <select
-          [(ngModel)]="category"
-          [disabled]="uploading">
-
-          <option value="Events">Events</option>
-          <option value="Sports">Sports</option>
-          <option value="Training">Training</option>
-          <option value="Facilities">Facilities</option>
-
-        </select>
-      </div>
-
-      <div class="form-group full-width">
-        <label>Select Photo</label>
-
-        <input
-          id="galleryImage"
-          type="file"
-          accept="image/*"
-          (change)="onFileSelected($event)"
-          [disabled]="uploading">
-
-        <small>Maximum image size: 5 MB</small>
-      </div>
-
-    </div>
-
-    <!-- Image Preview -->
-    @if (previewUrl) {
-      <div class="preview-section">
-        <h3>Image Preview</h3>
-
-        <img
-          [src]="previewUrl"
-          alt="Selected gallery photo">
-      </div>
-    }
-
-    <!-- Upload Button -->
-    <button
-      class="add-button"
-      (click)="addPhoto()"
-      [disabled]="uploading">
-
-      {{ uploading ? 'Uploading...' : '+ Add Photo' }}
-
-    </button>
-
+<section class="gallery-page admin-module-page">
+  <header class="page-header"><div><p class="eyebrow">MEDIA LIBRARY</p><h2>Gallery</h2><p>Upload and organize club photography.</p></div><div class="total-count"><strong>{{ galleryItems.length }}</strong><span>Images</span></div></header>
+  @if (errorMessage) { <p class="admin-inline-alert admin-inline-error" role="alert">{{ errorMessage }}</p> }
+  @if (successMessage) { <p class="admin-inline-alert admin-inline-success" role="status">{{ successMessage }}</p> }
+  <section class="upload-section admin-panel"><header class="module-card-heading"><div><p class="eyebrow">ADD TO THE COLLECTION</p><h3>Upload a photo</h3></div><span class="optional-mark">JPEG, PNG, GIF or WebP · 5 MB max</span></header>
+    <div class="form-grid"><div class="form-group"><label for="gallery-title">Image title <span class="required-mark">*</span></label><input id="gallery-title" type="text" name="title" [(ngModel)]="title" maxlength="120" placeholder="Describe this moment" [disabled]="uploading" /></div><div class="form-group"><label for="gallery-category">Category <span class="required-mark">*</span></label><select id="gallery-category" name="category" [(ngModel)]="category" [disabled]="uploading"><option>Events</option><option>Sports</option><option>Training</option><option>Facilities</option></select></div><div class="form-group full-width"><label for="galleryImage">Image file <span class="required-mark">*</span></label><input #galleryFileInput id="galleryImage" type="file" accept="image/jpeg,image/png,image/gif,image/webp" (change)="onFileSelected($event)" [disabled]="uploading" /></div></div>
+    @if (previewUrl) { <div class="preview-section"><p class="eyebrow">PREVIEW</p><img [src]="previewUrl" alt="Preview of selected gallery image" /></div> }
+    <button class="add-button" type="button" [disabled]="uploading" (click)="addPhoto()">{{ uploading ? 'Uploading image…' : 'Upload image' }}</button>
   </section>
-
-  <!-- Gallery Section -->
-  <section class="gallery-section">
-
-    <div class="section-heading">
-      <div>
-        <h2>Gallery Photos</h2>
-        <p>{{ galleryItems.length }} photos available</p>
-      </div>
-    </div>
-
-    <!-- Loading Message -->
-    @if (loading) {
-      <p>Loading gallery photos...</p>
-    }
-
-    <!-- Gallery Grid -->
-    @if (!loading) {
-      <div class="gallery-grid">
-
-        @for (item of galleryItems; track item.id) {
-
-          <div class="gallery-card">
-
-            <img
-              [src]="item.imageUrl"
-              [alt]="item.title">
-
-            <div class="photo-details">
-
-              <span class="category">
-                {{ item.category }}
-              </span>
-
-              <h3>{{ item.title }}</h3>
-
-              <button
-                class="delete-button"
-                (click)="deletePhoto(item.id)"
-                [disabled]="deletingPhotoId === item.id">
-
-                {{
-                  deletingPhotoId === item.id
-                    ? 'Deleting...'
-                    : 'Delete'
-                }}
-
-              </button>
-
-            </div>
-
-          </div>
-
-        } @empty {
-
-          <p>No photos added yet.</p>
-
-        }
-
-      </div>
-    }
-
+  <section class="gallery-section admin-panel"><header class="module-card-heading"><div><p class="eyebrow">CLUB ARCHIVE</p><h3>Images <span class="count-chip">{{ filteredItems.length }}</span></h3></div><div class="listing-filters"><input class="module-search" type="search" name="gallerySearch" [(ngModel)]="searchText" placeholder="Search title or category" aria-label="Search gallery"/><select name="selectedCategory" [(ngModel)]="selectedCategory" aria-label="Filter by category"><option>All</option>@for (itemCategory of categories; track itemCategory) { <option [value]="itemCategory">{{ itemCategory }}</option> }</select></div></header>
+    @if (loading) { <p class="admin-empty-state">Loading gallery…</p> }
+    @if (!loading && !filteredItems.length) { <p class="admin-empty-state">{{ searchText || selectedCategory !== 'All' ? 'No photos match these filters.' : 'The gallery is empty. Upload the first club photo.' }}</p> }
+    @if (!loading) { <div class="gallery-grid">@for (item of filteredItems; track item.id) { <article class="gallery-card"><img [src]="item.imageUrl" [alt]="item.title" loading="lazy"/><div class="photo-details">
+      @if (editingId === item.id) { <label class="gallery-edit-field">Title<input [name]="'title-' + item.id" [(ngModel)]="editTitle" maxlength="120"/></label><label class="gallery-edit-field">Category<input [name]="'category-' + item.id" [(ngModel)]="editCategory" maxlength="80"/></label><div class="form-actions"><button type="button" class="save-btn" [disabled]="savingEdit" (click)="saveItem(item)">{{ savingEdit ? 'Saving…' : 'Save' }}</button><button type="button" class="cancel-btn" [disabled]="savingEdit" (click)="cancelEdit()">Cancel</button></div> }
+      @else { <span class="admin-status">{{ item.category }}</span><h4>{{ item.title }}</h4><div class="sport-actions"><button type="button" class="edit-btn" (click)="editItem(item)">Edit details</button><button type="button" class="delete-btn" [disabled]="deletingPhotoId === item.id" (click)="deletePhoto(item)">{{ deletingPhotoId === item.id ? 'Deleting…' : 'Delete' }}</button></div> }
+    </div></article> }</div> }
   </section>
-
-</div>
+</section>

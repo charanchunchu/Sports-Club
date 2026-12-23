@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { ChangeDetectorRef, Component, EventEmitter, Output, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { API_BASE_URL } from '../../services/api.config';
 
@@ -17,7 +17,6 @@ interface ReportData { from: string; to: string; monthlyRegistrations: MonthlyRe
   styleUrl: './reports-page.scss'
 })
 export class ReportsPage {
-  @Output() backToDashboard = new EventEmitter<void>();
   private readonly http = inject(HttpClient);
   private readonly cdr = inject(ChangeDetectorRef);
   from = '';

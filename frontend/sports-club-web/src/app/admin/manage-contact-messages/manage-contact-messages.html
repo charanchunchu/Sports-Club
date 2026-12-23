@@ -1,5 +1,4 @@
 <section class="management-page">
-  <button type="button" class="back-button" (click)="backToDashboard.emit()">← Dashboard</button>
   <h1>Contact messages</h1>
   <form (ngSubmit)="load()"><input name="search" [(ngModel)]="search" placeholder="Search name, email or subject" /><button class="primary-button" type="submit">Search</button></form>
   @if (loading) { <p>Loading messages…</p> }

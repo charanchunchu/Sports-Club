@@ -1,101 +1,47 @@
-import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { Component, HostListener, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../services/auth.service';
-import { AdminDashboard } from './admin-dashboard/admin-dashboard';
-import { ManageEvents } from './manage-events/manage-events';
-import { ManageGallery } from './manage-gallery/manage-gallery';
-import { ManageMembers } from './manage-members/manage-members';
-import { ManageRegistrations } from './manage-registrations/manage-registrations';
-import { ManageSports } from './manage-sports/manage-sports';
-import { ManageContactMessages } from './manage-contact-messages/manage-contact-messages';
-import { ReportsPage } from './reports/reports-page';
-import { ManageUserRoles } from './manage-user-roles/manage-user-roles';
-import { ManageSiteContent } from './manage-site-content/manage-site-content';
 
 @Component({
   selector: 'app-admin-shell',
   standalone: true,
-  imports: [RouterLink, AdminDashboard, ManageEvents, ManageGallery, ManageMembers, ManageRegistrations, ManageSports, ManageContactMessages, ReportsPage, ManageUserRoles, ManageSiteContent],
+  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './admin-shell.html'
 })
 export class AdminShell {
-  showAdmin = true;
-  showSportsManagement = false;
-  showEventsManagement = false;
-  showMembersManagement = false;
-  showRegistrationsManagement = false;
-  showGalleryManagement = false;
-  showContactMessages = false;
-  showReports = false;
-  showUserRoles = false;
-  showSiteContent = false;
+  readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  mobileMenuOpen = false;
+  sidebarCollapsed = false;
 
-  constructor(private readonly router: Router) {}
-  private readonly auth = inject(AuthService);
-
-  backToWebsite(): void {
-    this.router.navigateByUrl('/');
+  get currentTitle(): string {
+    const segment = this.router.url.split('?')[0].split('/').filter(Boolean).at(-1) ?? 'overview';
+    const titles: Record<string, string> = {
+      overview: 'Dashboard', sports: 'Sports', events: 'Events', members: 'Members',
+      registrations: 'Registrations', gallery: 'Gallery', 'website-content': 'Website content',
+      users: 'User & roles', messages: 'Contact messages', reports: 'Reports & analytics'
+    };
+    return titles[segment] ?? 'Dashboard';
   }
+
+  get currentBreadcrumb(): string {
+    const segment = this.router.url.split('?')[0].split('/').filter(Boolean).at(-1) ?? 'overview';
+    const groups: Record<string, string> = {
+      overview: 'Overview', sports: 'Club / Sports', events: 'Club / Events',
+      members: 'People / Members', registrations: 'People / Registrations', gallery: 'Media / Gallery',
+      'website-content': 'Website / Content', users: 'Administration / Access',
+      messages: 'Inbox', reports: 'Insights'
+    };
+    return groups[segment] ?? 'Overview';
+  }
+
+  closeMobileMenu(): void { this.mobileMenuOpen = false; }
 
   logout(): void {
     this.auth.logout().subscribe(() => void this.router.navigateByUrl('/login'));
   }
 
-  openSportsManagement(): void {
-    this.showAdmin = false;
-    this.showSportsManagement = true;
-  }
-
-  openEventsManagement(): void {
-    this.showAdmin = false;
-    this.showEventsManagement = true;
-  }
-
-  openMembersManagement(): void {
-    this.showAdmin = false;
-    this.showMembersManagement = true;
-  }
-
-  openRegistrationsManagement(): void {
-    this.showAdmin = false;
-    this.showRegistrationsManagement = true;
-  }
-
-  openGalleryManagement(): void {
-    this.showAdmin = false;
-    this.showGalleryManagement = true;
-  }
-
-  openContactMessages(): void {
-    this.showAdmin = false;
-    this.showContactMessages = true;
-  }
-
-  openReports(): void {
-    this.showAdmin = false;
-    this.showReports = true;
-  }
-
-  openUserRoles(): void {
-    this.showAdmin = false;
-    this.showUserRoles = true;
-  }
-
-  openSiteContent(): void {
-    this.showAdmin = false;
-    this.showSiteContent = true;
-  }
-
-  backToDashboard(): void {
-    this.showAdmin = true;
-    this.showSportsManagement = false;
-    this.showEventsManagement = false;
-    this.showMembersManagement = false;
-    this.showRegistrationsManagement = false;
-    this.showGalleryManagement = false;
-    this.showContactMessages = false;
-    this.showReports = false;
-    this.showUserRoles = false;
-    this.showSiteContent = false;
-  }
+  @HostListener('document:keydown.escape')
+  onEscape(): void { this.closeMobileMenu(); }
 }
